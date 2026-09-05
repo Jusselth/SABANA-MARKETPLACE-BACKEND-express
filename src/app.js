@@ -13,13 +13,13 @@ const io = new Server(server, {
   cors: { origin: "*" }
 });
 
-app.use(cors()); 
+app.use(cors());
 app.use(express.json());
 
 // Middlewares de log
 app.use((req, res, next) => {
-    console.log(`[DEBUG] Recibida: ${req.method} ${req.url}`);
-    next();
+  console.log(`[DEBUG] Recibida: ${req.method} ${req.url}`);
+  next();
 });
 
 // Rutas
@@ -33,8 +33,8 @@ app.use('/api/v1/users', require('./routes/userRoutes'));
 
 // 3. Ruta de Control de Salud / Home
 app.get('/', (req, res) => {
-  res.json({ 
-    status: "OK", 
+  res.json({
+    status: "OK",
     message: "Servidor de Marketplace UniSabana activo.",
     microservice: "Marketplace-Unisabana-Backend",
     socketsActive: "True"
