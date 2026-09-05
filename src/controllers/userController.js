@@ -1,7 +1,7 @@
 const { users, products } = require('../config/db');
 const bcrypt = require('bcrypt');
 
-// 1. Obtener todos los usuarios del sistema
+// 1. Obtener todos los usuarios del sistema.
 const getAllUsers = (req, res) => {
     // Convertimos el Map de usuarios a un Array
     const userList = Array.from(users.values());
@@ -84,15 +84,15 @@ const resetUserPassword = async (req, res) => { // <-- Se le agrega async aquí
         // NUEVO: Encriptamos el '12345678' antes de guardarlo en la base de datos
         const hashedPassword = await bcrypt.hash('12345678', 10);
         user.password = hashedPassword;
-        
+
         // Guardamos los cambios en el Map en memoria
         users.set(normalizedEmail, user);
 
-        return res.status(200).json({ 
-            message: "Contraseña restablecida correctamente", 
+        return res.status(200).json({
+            message: "Contraseña restablecida correctamente",
             email: user.email
         });
-        
+
     } catch (error) {
         console.error("Error al restablecer contraseña en backend:", error);
         return res.status(500).json({ message: "Error interno al restablecer la contraseña" });
